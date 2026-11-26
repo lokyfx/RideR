@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException, Query
 from app.categories import ensure_restaurant_categories
 from app.database import get_connection
 from app.distance_service import DistanceServiceError, get_distance_km
-from app.rider_dispatch import dispatch_order, distance_km as straight_line_distance_km
+from app.rider_dispatch import dispatch_order
 from app.schemas import (
     ProductCreate,
     OrderEstimateCreate,
@@ -306,15 +306,6 @@ def create_order(order: RestaurantOrderCreate, username: str = Query(...)) -> di
             (Decimal(product_prices[product_id]) * quantity for product_id, quantity in quantities.items()),
             Decimal("0"),
         )
-        delivery_distance_km = round(
-            straight_line_distance_km(
-                restaurant_location["latitude"],
-                restaurant_location["longitude"],
-                order.delivery_latitude,
-                order.delivery_longitude,
-            ),
-            2,
-        )
         try:
             route_distance_km = get_distance_km(
                 restaurant_location["address"],
@@ -350,9 +341,9 @@ def create_order(order: RestaurantOrderCreate, username: str = Query(...)) -> di
             """
             INSERT INTO delivery (
                 order_id, rider_id, delivery_status, delivery_address, customer_phone,
-                delivery_latitude, delivery_longitude, delivery_distance_km
+                delivery_latitude, delivery_longitude
             )
-            VALUES (%s, NULL, 'waiting', %s, %s, %s, %s, %s)
+            VALUES (%s, NULL, 'waiting', %s, %s, %s, %s)
             """,
             (
                 order_id,
@@ -360,14 +351,12 @@ def create_order(order: RestaurantOrderCreate, username: str = Query(...)) -> di
                 order.customer_phone,
                 order.delivery_latitude,
                 order.delivery_longitude,
-                delivery_distance_km,
             ),
         )
 
     return {
         "order_id": order_id,
         "status": "waiting",
-        "delivery_distance_km": delivery_distance_km,
         "distance_km": route_distance_km,
         "delivery_fee": float(delivery_fee),
         "total_amount": float(total_amount),

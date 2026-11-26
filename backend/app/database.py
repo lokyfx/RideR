@@ -16,5 +16,12 @@ def get_connection() -> psycopg.Connection:
         raise HTTPException(status_code=503, detail="DATABASE_URL is not configured.")
     try:
         return psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=15)
+    except psycopg.errors.ConnectionTimeout:
+        try:
+            return psycopg.connect(
+                DATABASE_URL, row_factory=dict_row, connect_timeout=15
+            )
+        except psycopg.OperationalError as error:
+            raise HTTPException(status_code=503, detail="Database is unavailable.") from error
     except psycopg.OperationalError as error:
         raise HTTPException(status_code=503, detail="Database is unavailable.") from error

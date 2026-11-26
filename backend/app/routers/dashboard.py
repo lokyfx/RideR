@@ -26,7 +26,6 @@ def get_dashboard(username: str = Query(...)) -> dict[str, Any]:
             """
             SELECT o.order_id, COALESCE(customer.username, 'Vendég') AS customer,
                  r.name AS restaurant, d.delivery_address AS address,
-                 d.delivery_distance_km,
                  d.customer_phone AS phone,
                  d.delivery_status, o.car_required, o.total_amount,
                  o.distance_km, o.delivery_fee,
@@ -76,11 +75,6 @@ def get_dashboard(username: str = Query(...)) -> dict[str, Any]:
             "customer": row["customer"],
             "restaurant": row["restaurant"],
             "address": row["address"],
-            "delivery_distance_km": (
-                float(row["delivery_distance_km"])
-                if row["delivery_distance_km"] is not None
-                else None
-            ),
             "phone": row["phone"],
             "status": row["delivery_status"].replace("_", " ").title(),
             "car_required": row["car_required"],
