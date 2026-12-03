@@ -4,6 +4,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { watchGps } from './gps.js'
 import { updateProfilePhone } from './profileApi.js'
+import riderLogo from "./assets/RIDER_LOGO_MOTTO.png";
 
 const riderIcon = L.divIcon({
   className: 'rider-pin',
@@ -250,7 +251,9 @@ function RiderDashboard({ username, onLogout }) {
         </div>
       )}
       <header className="topbar">
-        <div className="brand-mark"><span>R</span>RideR</div>
+        <div className="brand-mark">
+           <img src={riderLogo} alt="RideR Logo" className="brand-logo" />
+        </div>
         <div className="topbar-meta">
           <span className={`status-dot ${rider.online ? 'is-online' : ''}`} />
           {rider.online ? 'On duty' : 'Offline'}

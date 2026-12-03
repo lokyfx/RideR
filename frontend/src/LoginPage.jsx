@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './LoginPage.css'
+import riderLogo from "./assets/RIDER_LOGO_MOTTO.png";
 
 function LoginPage({ onLogin }) {
   const [message, setMessage] = useState('')
@@ -84,7 +85,9 @@ function LoginPage({ onLogin }) {
   return (
     <main className="login-page">
       <header className="topbar">
-        <div className="brand-mark"><span>R</span>RideR</div>
+        <div className="brand-mark">
+          <img src={riderLogo} alt="RideR Logo" className="brand-logo" />
+        </div>
       </header>
 
       <section className="login-card">

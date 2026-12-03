@@ -4,6 +4,7 @@ import { findRider } from './restaurantApi.js'
 import { updateProfilePhone } from './profileApi.js'
 import GoogleAddressInput from './GoogleAddressInput.jsx'
 import './restaurant-dashboard.css';
+import riderLogo from "./assets/RIDER_LOGO_MOTTO.png";
 
 function RestaurantDashboard({ username, onLogout }) {
   const [foods, setFoods] = useState([])
@@ -388,7 +389,9 @@ function RestaurantDashboard({ username, onLogout }) {
   return (
     <main className="dashboard-shell">
       <header className="topbar">
-        <div className="brand-mark"><span>{restaurantName?.charAt(0).toUpperCase()}</span>{restaurantName}</div>
+        <div className="brand-mark">
+            <img src={riderLogo} alt="RideR Logo" className="brand-logo" />
+        </div>
         <div className="topbar-meta">
           <div className="status-select">
             <button

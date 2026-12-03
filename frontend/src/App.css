@@ -67,6 +67,12 @@ button {
 	letter-spacing: -0.5px;
 }
 
+.brand-logo {
+  height: 100px;
+  width: auto;
+  display: block;
+}
+
 .brand-mark span {
 	display: grid;
 	place-items: center;
